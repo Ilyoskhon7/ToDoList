@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-do-App</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="box-wrap">
+      <form id="form">
+        <input
+          id="input"
+          type="text"
+          placeholder="task name"
+          autocomplete="off"
+          maxlength="50"
+        />
+        <button id="btn" type="submit">ADD</button>
+      </form>
+
+      <ul id="U-list"></ul>
+
+      <script>
+        let form = document.getElementById("form");
+        let input = document.getElementById("input");
+        let U_list = document.getElementById("U-list");
+        let max = 6;
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          let textContent = input.value.trim();
+
+          if (textContent === "") {
+            return;
+          }
+
+          if (U_list.children.length > max) {
+            alert("You reached the limit. Please delete some tasks");
+          }
+
+          let li = document.createElement("li");
+          li.textContent = textContent;
+
+          let deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "🗑";
+
+          deleteBtn.addEventListener("click", () => {
+            li.remove();
+          });
+          li.appendChild(deleteBtn);
+          U_list.appendChild(li);
+
+          input.value = "";
+        });
+      </script>
+    </div>
+  </body>
+</html>
